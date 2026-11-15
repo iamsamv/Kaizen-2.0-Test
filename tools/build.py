@@ -28,8 +28,8 @@ import sys
 QUI = os.path.dirname(os.path.abspath(__file__))
 INDEX = os.path.join(QUI, '..', 'index.html')
 
-SCHERMATE = ['Sfondo', 'Apertura', 'Benvenuto', 'Oggi', 'AbitudiniV2', 'Progressi',
-             'Scopri', 'Profilo', 'Dettaglio', 'NuovaAbitudine', 'Obiettivi']
+SCHERMATE = ['Sfondo', 'Apertura', 'Oggi', 'AbitudiniV2', 'Progressi',
+             'Scopri', 'Profilo', 'Dettaglio', 'NuovaAbitudine', 'Obiettivi', 'Allenamento']
 
 HEAD = '''<!doctype html>
 <html lang="it">
@@ -43,8 +43,10 @@ HEAD = '''<!doctype html>
      fascia nera che la pagina non può riempire (bug WebKit 301108). -->
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script>
-/* Tema chiaro o scuro (scelto nel Profilo): colore del fondo della pagina e della barra del browser. */
+/* Tema chiaro o scuro (scelto nel Profilo): colore del fondo della pagina e della barra del browser.
+   La classe kz-js dice che gli script partono: le anteprime che non li fanno partire (File di iPhone) mostrano solo un avviso. */
 (function(){
+  document.documentElement.className += ' kz-js';
   var chiaro = false;
   try { var d = JSON.parse(localStorage.getItem('kaizen-v3') || '{}'); chiaro = !!(d.profile && d.profile.tema === 'chiaro'); } catch (e) {}
   document.write('<meta name="theme-color" content="' + (chiaro ? '#DCDCD9' : '#000000') + '">');
@@ -77,9 +79,16 @@ body{position:absolute;left:0;top:0;width:100%;height:var(--kz-schermo,100%);tou
 #kz-gira b{font-family:Jost,"DM Sans",sans-serif;font-weight:500;font-size:22px}
 #kz-gira span{font-size:14px;color:#9A9AA0}
 @media (orientation: landscape) and (max-height: 600px){#kz-gira{display:flex}#dc-root{visibility:hidden}}
+/* Senza script (anteprima dei File di iPhone): niente scheletro dell'app, solo un avviso */
+html:not(.kz-js) #dc-root{display:none}
+#kz-nojs{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:28px;box-sizing:border-box;text-align:center;background:#0A0A0B;color:#F5F5F7;font:500 15px/1.45 Manrope,system-ui,sans-serif}
+#kz-nojs b{font-size:19px}
+#kz-nojs span{color:#9A9AA0}
+html.kz-js #kz-nojs{display:none}
 '''
 
-FINE = '''<div id="kz-misura" aria-hidden="true"></div>
+FINE = '''<div id="kz-nojs"><b>Questa anteprima non fa partire l'app</b><span>Apri il file in Safari o in Chrome, oppure aprila dalla Home.</span></div>
+<div id="kz-misura" aria-hidden="true"></div>
 <div id="kz-alto" aria-hidden="true"></div>
 <div id="kz-gira" role="alert">
 <svg viewBox="0 0 24 24" fill="none" stroke="#EDEDED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M11 18.5h2"></path></svg>
