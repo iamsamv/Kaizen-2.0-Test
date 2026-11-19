@@ -29,7 +29,7 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 INDEX = os.path.join(QUI, '..', 'index.html')
 
 SCHERMATE = ['Sfondo', 'Apertura', 'Oggi', 'AbitudiniV2', 'Progressi',
-             'Scopri', 'Profilo', 'Dettaglio', 'NuovaAbitudine', 'Obiettivi', 'Allenamento']
+             'Profilo', 'Dettaglio', 'NuovaAbitudine', 'Obiettivi', 'Allenamento']
 
 HEAD = '''<!doctype html>
 <html lang="it">
@@ -283,7 +283,7 @@ def adatta_altezza(nome, html):
     if nome == 'Sfondo':
         # il fumo resta alto 844 e parte dal basso (la sorgente, fuori dallo schermo, resta in fondo)
         vecchio = '<canvas ref="{{canvasRef}}" style="position: absolute; left: 0; top: 0; width: {{w}}; height: 844px">'
-        assert vecchio in html, 'Sfondo: canvas non trovato'
+        # 18 novembre: lo sfondo è fermo, senza canvas
         html = html.replace(vecchio, vecchio.replace('top: 0;', 'bottom: 0;').replace('height: 844px', 'height: 844PX'))
     html = html.replace('height: 844px', 'height: var(--kz-h, 844px)')
     return html.replace('height: 844PX', 'height: 844px')
